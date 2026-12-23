@@ -1,6 +1,7 @@
 import { ArrowRight, Flower2, Scissors, Heart, Truck, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 import ProductCard from '@/components/homeComponents/ProductCard';
+import { demoProducts } from '@/lib/demo-products';
 import type { Product } from '@/types/product';
 
 function isProduct(value: unknown): value is Product {
@@ -46,6 +47,8 @@ export default async function Home() {
     } catch {
       // Keep the collection call to action available when the product API is offline.
     }
+  } else {
+    latestProducts = demoProducts.slice(0, 4);
   }
 
   return (

@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowRight, Flower2, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import ProductCard from '@/components/homeComponents/ProductCard';
+import { demoShawls } from '@/lib/demo-products';
 import type { Product } from '@/types/product';
 
 function isProduct(value: unknown): value is Product {
@@ -42,6 +43,9 @@ export default async function ShawlsPage() {
     } catch {
       message = 'The collection could not be loaded right now. Please try again soon.';
     }
+  } else {
+    products = demoShawls;
+    message = '';
   }
 
   return (

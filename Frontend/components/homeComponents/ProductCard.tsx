@@ -1,8 +1,16 @@
+'use client';
+
+import { useState } from 'react';
 import Image from 'next/image';
+import { ShoppingBag } from 'lucide-react';
+import { useCartStore } from '@/store/store';
 import type { Product } from '@/types/product';
 
 export default function ProductCard({ product }: { product: Product }) {
+  const addItem = useCartStore((state) => state.addItem);
+  const [added, setAdded] = useState(false);
   const onSale = typeof product.salePrice === 'number' && product.salePrice < product.price;
+  const price = onSale ? product.salePrice! : product.price;
   const currency = product.currency ?? 'PKR';
   const formatPrice = (price: number) =>
     new Intl.NumberFormat('en-PK', { style: 'currency', currency, maximumFractionDigits: 0 }).format(price);
@@ -38,12 +46,24 @@ export default function ProductCard({ product }: { product: Product }) {
         </p>
         <div className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
           <span className="font-semibold text-foreground">
-            {formatPrice(onSale ? product.salePrice! : product.price)}
+            {formatPrice(price)}
           </span>
           {onSale && (
             <span className="text-sm text-muted-foreground line-through">{formatPrice(product.price)}</span>
           )}
         </div>
+        <button
+          type="button"
+          onClick={() => {
+            addItem({ id: String(product.id), title: product.title, price, qty: 1 });
+            setAdded(true);
+            window.setTimeout(() => setAdded(false), 1400);
+          }}
+          className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 hover:cursor-pointer"
+        >
+          <ShoppingBag aria-hidden="true" className="h-4 w-4" />
+          {added ? 'Added to cart' : 'Add to cart'}
+        </button>
       </div>
     </article>
   );

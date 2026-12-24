@@ -206,6 +206,10 @@ body {
 .kurte-count { padding-bottom: 6px; color: var(--muted-foreground); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
 .kurte-empty { min-height: 250px; }
 .kurte-finale { border-block: 1px solid var(--border); background: var(--secondary); padding-block: 54px; text-align: center; }
+
+@media (max-width: 639px) {
+  .header-main-row { width: 100%; margin-inline: 0; }
+}
 .kurte-finale > div > p { color: var(--accent); }
 .kurte-finale h2 { letter-spacing: -.035em; }
 

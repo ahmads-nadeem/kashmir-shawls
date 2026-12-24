@@ -31,7 +31,7 @@ export default function CartStatus() {
   }, [isOpen]);
 
   return (
-    <div className="flex shrink-0 items-center">
+    <div className="flex -m-5 shrink-0 items-center gap-3 sm:gap-0">
       <button
         type="button"
         aria-label={`Open cart, ${count} ${count === 1 ? 'item' : 'items'}`}

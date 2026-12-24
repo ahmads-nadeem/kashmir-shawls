@@ -7,4 +7,5 @@ export type Product = {
   salePrice?: number | null;
   currency?: string;
   badge?: string | null;
+  stock?: number;
 };

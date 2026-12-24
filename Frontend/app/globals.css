@@ -53,6 +53,15 @@ body {
 ::selection { background: #d8b4a8; color: #2d211c; }
 .container-page { width: min(100% - 48px, 1280px); margin-inline: auto; }
 
+.cart-drawer-panel { animation: cart-drawer-in 240ms cubic-bezier(.2,.75,.25,1) both; }
+@keyframes cart-drawer-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cart-drawer-panel { animation-duration: 1ms; }
+}
+
 .home-hero {
   isolation: isolate;
   background: radial-gradient(ellipse at 88% 5%, rgb(167 123 50 / 12%), transparent 45%), var(--background);

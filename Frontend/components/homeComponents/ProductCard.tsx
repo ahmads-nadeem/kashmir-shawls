@@ -1,14 +1,16 @@
 'use client';
 
-import { useState } from 'react';
 import Image from 'next/image';
-import { ShoppingBag } from 'lucide-react';
+import { Minus, Plus, ShoppingBag } from 'lucide-react';
 import { useCartStore } from '@/store/store';
 import type { Product } from '@/types/product';
 
 export default function ProductCard({ product }: { product: Product }) {
   const addItem = useCartStore((state) => state.addItem);
-  const [added, setAdded] = useState(false);
+  const setQuantity = useCartStore((state) => state.setQuantity);
+  const cartItem = useCartStore((state) => state.items.find((item) => item.id === String(product.id)));
+  const quantity = cartItem?.qty ?? 0;
+  const stock = Number.isFinite(product.stock) ? Math.max(0, Math.floor(product.stock!)) : 0;
   const onSale = typeof product.salePrice === 'number' && product.salePrice < product.price;
   const price = onSale ? product.salePrice! : product.price;
   const currency = product.currency ?? 'PKR';
@@ -52,18 +54,38 @@ export default function ProductCard({ product }: { product: Product }) {
             <span className="text-sm text-muted-foreground line-through">{formatPrice(product.price)}</span>
           )}
         </div>
-        <button
-          type="button"
-          onClick={() => {
-            addItem({ id: String(product.id), title: product.title, price, qty: 1 });
-            setAdded(true);
-            window.setTimeout(() => setAdded(false), 1400);
-          }}
-          className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 hover:cursor-pointer"
-        >
-          <ShoppingBag aria-hidden="true" className="h-4 w-4" />
-          {added ? 'Added to cart' : 'Add to cart'}
-        </button>
+        {quantity > 0 ? (
+          <div className="mt-4 flex h-10 items-center justify-between rounded-full border border-border bg-background px-2" aria-label={`${quantity} in cart, ${stock - quantity} available`}>
+            <button
+              type="button"
+              aria-label={`Decrease ${product.title} quantity`}
+              onClick={() => setQuantity(String(product.id), quantity - 1, stock)}
+              className="grid h-8 w-8 place-items-center rounded-full text-foreground transition-colors hover:bg-secondary"
+            >
+              <Minus className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <span className="text-sm font-semibold" aria-live="polite">{quantity}</span>
+            <button
+              type="button"
+              aria-label={`Increase ${product.title} quantity`}
+              disabled={quantity >= stock}
+              onClick={() => setQuantity(String(product.id), quantity + 1, stock)}
+              className="grid h-8 w-8 place-items-center rounded-full text-foreground transition-colors hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-35"
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            disabled={stock < 1}
+            onClick={() => addItem({ id: String(product.id), title: product.title, price, qty: 1 }, stock)}
+            className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <ShoppingBag aria-hidden="true" className="h-4 w-4" />
+            {stock < 1 ? 'Out of stock' : 'Add to cart'}
+          </button>
+        )}
       </div>
     </article>
   );

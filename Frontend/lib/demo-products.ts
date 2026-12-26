@@ -17,4 +17,11 @@ export const demoShirts: Product[] = [
   { id: 'demo-shirt-4', title: 'Midnight Blue Shirt', description: 'A versatile favourite with refined details.', imageUrl: shirtImage, price: 3100, stock: 7 },
 ];
 
-export const demoProducts = [...demoShawls, ...demoShirts];
+export const demoSuits: Product[] = [
+  { id: 'demo-suit-1', title: 'Ivory Embroidered 3-Piece Suit', description: 'A graceful three-piece suit with delicate embroidery for special gatherings.', imageUrl: shirtImage, price: 7800, stock: 8, badge: 'New' },
+  { id: 'demo-suit-2', title: 'Rose Garden Lawn Suit', description: 'A light and colourful lawn suit made for comfortable everyday elegance.', imageUrl: shirtImage, price: 6200, stock: 11 },
+  { id: 'demo-suit-3', title: 'Classic Kashmiri Suit', description: 'Traditional inspired detailing meets a timeless silhouette.', imageUrl: shirtImage, price: 8900, stock: 5, badge: 'Bestseller' },
+  { id: 'demo-suit-4', title: 'Midnight Formal Suit', description: 'A refined occasion suit with rich colour and thoughtful details.', imageUrl: shirtImage, price: 9500, stock: 4 },
+];
+
+export const demoProducts = [...demoShawls, ...demoShirts, ...demoSuits];

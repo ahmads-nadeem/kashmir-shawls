@@ -1,9 +1,8 @@
 "use client";
-
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
-import { ShoppingBag, Trash2, UserRound, X } from 'lucide-react';
+import { LogIn, PackageSearch, ShoppingBag, Trash2, UserRound, X } from 'lucide-react';
 import { useCartStore } from '@/store/store';
 
 const formatPrice = (price: number) =>
@@ -13,6 +12,7 @@ export default function CartStatus() {
   const items = useCartStore((state) => state.items);
   const removeItem = useCartStore((state) => state.removeItem);
   const [isOpen, setIsOpen] = useState(false);
+  const [isAccountOpen, setIsAccountOpen] = useState(false);
   const [portalRoot, setPortalRoot] = useState<HTMLElement | null>(null);
   const count = items.reduce((total, item) => total + item.qty, 0);
   const subtotal = items.reduce((total, item) => total + item.price * item.qty, 0);
@@ -22,13 +22,16 @@ export default function CartStatus() {
   }, []);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen && !isAccountOpen) return;
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsOpen(false);
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+        setIsAccountOpen(false);
+      }
     };
     window.addEventListener('keydown', closeOnEscape);
     return () => window.removeEventListener('keydown', closeOnEscape);
-  }, [isOpen]);
+  }, [isOpen, isAccountOpen]);
 
   return (
     <div className="flex -m-5 shrink-0 items-center gap-3 sm:gap-0">
@@ -46,7 +49,43 @@ export default function CartStatus() {
           </span>
         )}
       </button>
-      <UserRound className="h-5 w-5 cursor-pointer" aria-hidden="true" />
+      <div className="group relative">
+        <button
+          type="button"
+          aria-label="Open account menu"
+          aria-haspopup="true"
+          aria-expanded={isAccountOpen}
+          onClick={() => setIsAccountOpen((open) => !open)}
+          onBlur={(event) => {
+            if (!event.currentTarget.parentElement?.contains(event.relatedTarget as Node | null)) {
+              setIsAccountOpen(false);
+            }
+          }}
+          className="grid h-10 w-10 place-items-center rounded-full text-foreground transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
+          <UserRound className="cursor-pointer h-5 w-5" aria-hidden="true" />
+        </button>
+        <div
+          className={`absolute right-0 top-full z-50 mt-1 w-52 rounded-xl border border-border bg-background p-2 shadow-lg transition duration-150 ${isAccountOpen ? 'visible translate-y-0 opacity-100' : 'invisible translate-y-1 opacity-0'} group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100`}
+        >
+          <Link
+            href="/login"
+            onClick={() => setIsAccountOpen(false)}
+            className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-foreground transition-colors hover:bg-secondary focus-visible:bg-secondary"
+          >
+            <LogIn className="h-4 w-4 text-accent" aria-hidden="true" />
+            Sign in / Login
+          </Link>
+          <Link
+            href="/order-tracking"
+            onClick={() => setIsAccountOpen(false)}
+            className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-foreground transition-colors hover:bg-secondary focus-visible:bg-secondary"
+          >
+            <PackageSearch className="h-4 w-4 text-accent" aria-hidden="true" />
+            Track order
+          </Link>
+        </div>
+      </div>
 
       {isOpen && portalRoot && createPortal(
         <div className="fixed inset-0 z-[60]">

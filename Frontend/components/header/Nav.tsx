@@ -8,19 +8,21 @@ const shawlsCategories = [
   { href: '/shawls/pashmina', label: 'Pashmina' },
   { href: '/shawls/velvut', label: 'Velvut' },
   { href: '/shawls/wool', label: 'Wool' },
+  { href: '/shawls/silk', label: 'Moon Light Silk' },
+  // { href: '/shawls/embroidered', label: '' },
 ];
 
 const shirtsCategories = [
-  { href: '/shirts/wool', label: 'Wool / Kashmiri Shirts' },
   { href: '/shirts/kashmiri', label: 'Kashmiri Shirts' },
+  // { href: '/shirts/kashmiri', label: 'Kashmiri Shirts' },
 ];
 
 const links = [
   { href: '/', label: 'Home' },
   { href: '/shawls', label: 'Shawls', children: shawlsCategories },
   { href: '/shirts', label: 'Shirts', children: shirtsCategories },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/suits', label: 'Ladies Suits' },
+  { href: '/about', label: 'About Us' },
 ];
 
 export default function Nav() {
@@ -72,7 +74,7 @@ export default function Nav() {
       {mobileOpen && (
         <ul
           id="mobile-navigation"
-          className="absolute -left-5 top-full z-50 mt-2 flex min-w-56 flex-col rounded-xl border border-border bg-background p-2 shadow-lg md:hidden"
+          className="absolute left-1 top-13 z-50 mt-2 flex min-w-56 flex-col rounded-xl border border-border bg-background p-2 shadow-lg md:hidden"
         >
           {links.map((link) => (
             <li key={link.href}>

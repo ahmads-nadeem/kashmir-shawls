@@ -1,5 +1,4 @@
 'use client';
-
 import Image from 'next/image';
 import { Minus, Plus, ShoppingBag } from 'lucide-react';
 import { useCartStore } from '@/store/store';
@@ -18,7 +17,7 @@ export default function ProductCard({ product }: { product: Product }) {
     new Intl.NumberFormat('en-PK', { style: 'currency', currency, maximumFractionDigits: 0 }).format(price);
 
   return (
-    <article className="group overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md">
+    <article className="cursor-pointer group overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md">
       <div className="relative aspect-[4/5] overflow-hidden bg-secondary">
         {product.imageUrl ? (
           <Image
@@ -80,7 +79,7 @@ export default function ProductCard({ product }: { product: Product }) {
             type="button"
             disabled={stock < 1}
             onClick={() => addItem({ id: String(product.id), title: product.title, price, qty: 1 }, stock)}
-            className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+            className="cursor-pointer mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <ShoppingBag aria-hidden="true" className="h-4 w-4" />
             {stock < 1 ? 'Out of stock' : 'Add to cart'}

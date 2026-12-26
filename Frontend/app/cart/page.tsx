@@ -1,13 +1,16 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ShoppingBag, Trash2 } from 'lucide-react';
 import { useCartStore } from '@/store/store';
+import SafepayCheckout from '@/components/checkout/SafepayCheckout';
 
 const formatPrice = (price: number) =>
   new Intl.NumberFormat('en-PK', { style: 'currency', currency: 'PKR', maximumFractionDigits: 0 }).format(price);
 
 export default function CartPage() {
+  const [customer, setCustomer] = useState({ firstName: '', lastName: '', email: '', phoneNumber: '' });
   const items = useCartStore((state) => state.items);
   const removeItem = useCartStore((state) => state.removeItem);
   const itemCount = items.reduce((total, item) => total + item.qty, 0);
@@ -61,6 +64,60 @@ export default function CartPage() {
               <span>{formatPrice(total)}</span>
             </div>
             {itemCount > 0 && <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Delivery is Rs 300 for the first item, plus Rs 100 for each additional item.</p>}
+            <div className="mt-6 border-t border-border pt-5">
+              <h3 className="font-display text-xl">Your details</h3>
+              <div className="mt-4 space-y-3">
+                <label className="block text-xs font-medium">
+                  First name
+                  <input
+                    required
+                    autoComplete="given-name"
+                    value={customer.firstName}
+                    onChange={(event) => setCustomer({ ...customer, firstName: event.target.value })}
+                    className="mt-1.5 h-11 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-ring focus:ring-2 focus:ring-ring/20"
+                  />
+                </label>
+                <label className="block text-xs font-medium">
+                  Last name
+                  <input
+                    required
+                    autoComplete="family-name"
+                    value={customer.lastName}
+                    onChange={(event) => setCustomer({ ...customer, lastName: event.target.value })}
+                    className="mt-1.5 h-11 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-ring focus:ring-2 focus:ring-ring/20"
+                  />
+                </label>
+                <label className="block text-xs font-medium">
+                  Email <span className="font-normal text-muted-foreground">(optional)</span>
+                  <input
+                    type="email"
+                    autoComplete="email"
+                    value={customer.email}
+                    onChange={(event) => setCustomer({ ...customer, email: event.target.value })}
+                    className="mt-1.5 h-11 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-ring focus:ring-2 focus:ring-ring/20"
+                  />
+                </label>
+                <label className="block text-xs font-medium">
+                  Phone number
+                  <input
+                    required
+                    type="tel"
+                    autoComplete="tel"
+                    value={customer.phoneNumber}
+                    onChange={(event) => setCustomer({ ...customer, phoneNumber: event.target.value })}
+                    className="mt-1.5 h-11 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-ring focus:ring-2 focus:ring-ring/20"
+                  />
+                </label>
+              </div>
+              <div className="mt-5">
+                <SafepayCheckout
+                  customer={customer}
+                  amount={Math.round(total * 100)}
+                  currency="PKR"
+                  disabled={!customer.firstName.trim() || !customer.lastName.trim() || !customer.phoneNumber.trim()}
+                />
+              </div>
+            </div>
           </aside>
         </div>
       ) : (
@@ -68,7 +125,7 @@ export default function CartPage() {
           <ShoppingBag className="h-10 w-10 text-accent" aria-hidden="true" />
           <h2 className="mt-4 font-display text-2xl">Your cart is empty</h2>
           <p className="mt-2 text-sm text-muted-foreground">Find something special in our collection.</p>
-          <Link href="/products" className="mt-6 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground">Browse products</Link>
+          <Link href="/shawls" className="mt-6 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground">Browse products</Link>
         </div>
       )}
     </main>

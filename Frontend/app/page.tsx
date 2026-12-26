@@ -88,8 +88,8 @@ export default async function Home() {
 
           <div className="hero-art" role="img" aria-label="Kashmir Shawls collection in warm natural light">
             <span className="hero-art-ring" />
-            <div className="hero-art-label"><span>KASHMIR SHAWLS</span><span>CRAFT / COMFORT</span></div>
-            <div className="hero-art-stamp">WOVEN<br />WITH<br />HERITAGE</div>
+            <div className="hero-art-label"><span className="font-bold">KASHMIR SHAWLS</span><span>CRAFT / COMFORT</span></div>
+            {/* <div className="hero-art-stamp">WOVEN<br />WITH<br />HERITAGE</div> */}
           </div>
         </div>
       </section>

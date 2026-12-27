@@ -1,6 +1,9 @@
 import { Pool, type PoolClient, type QueryResultRow } from 'pg';
 import { timingSafeEqual } from 'node:crypto';
 
+const PRODUCT_CATEGORIES = new Set(['Shawl', 'Ladies Suits', 'Shirts', 'Kurta']);
+const PRODUCT_FABRICS = new Set(['', 'Pashmina', 'Velvet', 'Wool', 'Moon Light Silk']);
+
 export type DbProduct = QueryResultRow & {
   product_id: string | number;
   product_title: string;
@@ -224,6 +227,7 @@ export function toAdminProduct(row: DbProduct) {
 export function validateProduct(body: Record<string, unknown>) {
   const title = typeof body.product_title === 'string' ? body.product_title.trim() : '';
   const category = typeof body.product_category === 'string' ? body.product_category.trim() : '';
+  const fabric = typeof body.fabric === 'string' ? body.fabric.trim() : '';
   let quantity = Number(body.product_quantity);
   const colorVarients = String(body.color_varients ?? '');
   let stockByVariant: Array<{ name: string; stock: number }> = [];
@@ -241,7 +245,7 @@ export function validateProduct(body: Record<string, unknown>) {
   }
   const price = Number(body.product_price);
   const previousPrice = body.product_previous_price === '' || body.product_previous_price == null ? null : Number(body.product_previous_price);
-  if (!title || !category || !Number.isInteger(quantity) || quantity < 0 || !Number.isFinite(price) || price < 0 || (previousPrice !== null && (!Number.isFinite(previousPrice) || previousPrice < 0))) return null;
+  if (!title || !PRODUCT_CATEGORIES.has(category) || !PRODUCT_FABRICS.has(fabric) || !Number.isInteger(quantity) || quantity < 0 || !Number.isFinite(price) || price < 0 || (previousPrice !== null && (!Number.isFinite(previousPrice) || previousPrice < 0))) return null;
   return {
     product_title: title,
     product_description: String(body.product_description ?? ''),
@@ -253,6 +257,6 @@ export function validateProduct(body: Record<string, unknown>) {
     is_in_stock: stockByVariant.length ? quantity > 0 : body.is_in_stock === undefined ? quantity > 0 : Boolean(body.is_in_stock),
     is_active: body.is_active === undefined ? true : Boolean(body.is_active),
     color_varients: colorVarients,
-    fabric: String(body.fabric ?? ''),
+    fabric,
   };
 }
